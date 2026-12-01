@@ -1,4 +1,4 @@
-FROM node:20-alpine3.21 AS build
+FROM node:24-alpine AS build
 
 WORKDIR /usr/src/app
 
@@ -10,7 +10,11 @@ RUN NODE_OPTIONS="--max-old-space-size=4096" npm run build
 
 FROM nginx:stable-alpine-slim AS fnl_base_image
 
-RUN apk upgrade --no-cache && apk add --no-cache pcre2
+# Preserve the base image's nginx config: apk upgrades can replace it and
+# load conf.d outside the http block, preventing the application from starting.
+RUN cp /etc/nginx/nginx.conf /tmp/nginx.conf && \
+    apk upgrade --no-cache && \
+    mv /tmp/nginx.conf /etc/nginx/nginx.conf
 
 COPY --from=build /usr/src/app/dist /usr/share/nginx/html
 COPY --from=build /usr/src/app/conf/inject.template.js /usr/share/nginx/html/inject.template.js
