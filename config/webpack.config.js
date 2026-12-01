@@ -344,6 +344,7 @@ module.exports = function(webpackEnv) {
                  
                 plugins: [
                   require.resolve('@babel/plugin-proposal-optional-chaining'), // Enables optional chaining syntax for handling potentially undefined properties (?.)
+                  require.resolve('@babel/plugin-transform-nullish-coalescing-operator'),
                   [
                     require.resolve('babel-plugin-named-asset-import'),
                     {
