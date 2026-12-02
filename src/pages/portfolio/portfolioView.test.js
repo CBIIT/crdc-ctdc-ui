@@ -94,18 +94,6 @@ describe('PortfolioView', () => {
     expect(renderedTitles()).toHaveLength(4);
   });
 
-  it('temp fix: does not render the placeholder "Not Applicable" program card', () => {
-    const withPlaceholder = [
-      ...programs,
-      {
-        program_name: 'Not Applicable', program_short_name: 'Not Applicable', studies: [],
-      },
-    ];
-    render(<PortfolioView programs={withPlaceholder} unaffiliatedStudies={unaffiliatedStudies} showInitiatives />);
-    expect(screen.queryByText('Not Applicable')).not.toBeInTheDocument();
-    expect(renderedTitles()).toHaveLength(4);
-  });
-
   it('hides the Initiatives card by default (out of scope for CTDC-2064)', () => {
     render(<PortfolioView programs={programs} unaffiliatedStudies={unaffiliatedStudies} />);
     expect(renderedTitles()).not.toContain(initiativesCardContent.name);

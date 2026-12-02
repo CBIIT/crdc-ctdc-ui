@@ -1,9 +1,6 @@
 import gql from 'graphql-tag';
 import headerIconAsset from '../assets/portfolio/portfolio-header-icon.svg';
 import externalLinkIconAsset from '../assets/portfolio/external-link-icon.svg';
-import nctnImage from '../assets/landing/LP_Cases.png';
-import nciMatchImage from '../assets/about/About_CTDC_Model.png';
-import cimacCidcImage from '../assets/landing/Studies-image.jpg';
 import initiativesImage from '../assets/landing/LP_Studies.png';
 
 // --------------- Icons configuration --------------
@@ -34,24 +31,14 @@ export const pageData = {
 // --------------- Curated program content --------------
 // program_short_description/program_external_url come from the backend (CTDC-2067); image/alt text are not
 // modeled in the graph (confirmed out of scope in CTDC-2067/2069), so they're curated here, keyed by
-// program_short_name. TEMPORARY: images below are reused from other existing site assets (landing/about
-// pages) purely to preview card layout with mock data - replace with real curated program images.
-export const curatedProgramContent = {
-  NCTN: { primaryImage: nctnImage, primaryImageAlt: 'NCI National Clinical Trials Network' },
-  'NCI-MATCH': { primaryImage: nciMatchImage, primaryImageAlt: 'NCI Molecular Analysis for Therapy Choice Trial' },
-  'CIMAC-CIDC': { primaryImage: cimacCidcImage, primaryImageAlt: 'Cancer Immune Monitoring and Analysis Centers, Cancer Immunologic Data Center Network' },
-};
+// program_short_name. No curated images have been supplied yet, so cards render without one; add entries as
+// { [program_short_name]: { primaryImage, primaryImageAlt } } when they are.
+export const curatedProgramContent = {};
 
-// TEMP FIX: dev's backend returns a placeholder "Not Applicable" program node (0 studies, no crdc_id) flagged
-// "has program" (backend PR #212 now classifies it as "is not program", so this should be redundant once that is
-// deployed everywhere), which would render as an empty card. Hide it on the Portfolio page until the data is cleaned up
-// or the backend stops returning it, then delete this list and the filter in portfolioView.js.
 // The Initiatives card (currently the Cancer Moonshot Biobank card, built from studies with no program) is out of
 // scope for CTDC-2064: a follow-up story rebuilds each initiative from static content with its own card and details
 // page. Hidden until then; the card code is kept for that story. Set to true to show it again.
 export const SHOW_INITIATIVES_CARD = false;
-
-export const TEMP_HIDDEN_PROGRAM_SHORT_NAMES = ['Not Applicable'];
 
 // --------------- Curated Initiatives card content --------------
 // Initiatives is not a graph entity (CTDC-2067/2069 only provide the orphan-study list/count for it), so every

@@ -31,9 +31,15 @@ export const navMobileList = [
   },
   {
     name: 'Portfolio',
-    link: '',
-    id: 'navbar-dropdown-portfolio',
-    className: 'navMobileItem clickable',
+    link: '/portfolio',
+    id: 'navbar-link-portfolio',
+    className: 'navMobileItem',
+  },
+  {
+    name: 'Studies',
+    link: '/studies',
+    id: 'navbar-link-study',
+    className: 'navMobileItem',
   },
   {
     name: 'Data Resources',
@@ -62,20 +68,6 @@ export const navMobileList = [
 ];
 
 export const navbarSublists = {
-  Portfolio: [
-    {
-      name: 'Programs and Initiatives',
-      link: '/portfolio',
-      id: 'navbar-dropdown-item-programs-and-initiatives',
-      className: 'navMobileSubItem',
-    },
-    {
-      name: 'Studies',
-      link: '/studies',
-      id: 'navbar-dropdown-item-studies',
-      className: 'navMobileSubItem',
-    },
-  ],
   'Data Resources': [
     {
       name: 'Data Submission',
