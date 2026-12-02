@@ -63,8 +63,8 @@ const ProgramDetailsView = ({
       {studyShortNames.length > 0 ? (
         <Stats variables={{ study_short_name: studyShortNames }} />
       ) : (
-        // Empty filters return global totals, so do not query stats for an empty or unknown program.
-        <StatsView data={{ numberOfPrograms: !isInitiatives && program ? 1 : 0 }} />
+        // Empty filters return global totals, so do not query stats for an empty or unknown program; show zeros.
+        <StatsView data={{}} />
       )}
       <div className={classes.container}>
         <div className={classes.breadCrumb}>
@@ -207,7 +207,7 @@ const styles = (theme) => ({
     height: '118px',
     margin: 'auto',
     paddingLeft: '10px',
-    // TEMP FIX: Figma banner line spans 63-1727 at 1800px, 5px left of the page content box.
+    // Figma banner line spans 63-1727 at 1800px, 5px left of the page content box.
     left: '-5px',
   },
   logo: {
@@ -216,12 +216,12 @@ const styles = (theme) => ({
     height: '200px',
     objectFit: 'contain',
     marginLeft: '-35px',
-    marginTop: '-43.5px', // TEMP FIX: Figma badge circle top is level with the banner top
+    marginTop: '-43.5px', // Figma badge circle top is level with the banner top
     pointerEvents: 'none',
   },
   headerTitle: {
     position: 'absolute',
-    // TEMP FIX: Figma title block sits 3px lower and 4px further left than centered at 150px.
+    // Figma title block sits 3px lower and 4px further left than centered at 150px.
     top: 'calc(50% + 3px)',
     left: '146px',
     transform: 'translateY(-50%)',
@@ -513,12 +513,12 @@ const styles = (theme) => ({
       height: '53px',
       verticalAlign: 'middle',
     },
-    // Header icons at the design's sizes (height follows each SVG's own aspect ratio). The shared header scales them to
-    // 35/38px and nudges the publications icon down 4px; reset both for this table.
+    // Header icons at the design's sizes. The shared header scales them to 35/38px and nudges the publications icon
+    // down 4px; reset both for this table.
     '&& th.participant_file_count img': { width: '25px', paddingTop: 0 },
     '&& th.study_file_count img': { width: '24px', paddingTop: 0 },
     '&& th.image_collection_count img': { width: '25px', paddingTop: 0 },
-    // TEMP FIX: explicit heights from the design for the last two icons (Publications 23px, CRDC node 27px).
+    // Explicit heights from the design for the last two icons (Publications 23px, CRDC node 27px).
     '&& th.numberOfPublications img': { width: '26px', height: '23px', paddingTop: 0 },
     '&& th.unique_repository img': { width: '29px', height: '27px', paddingTop: 0 },
     // Availability dots: the design draws 8x8 dots; the shared cell renders an 18px icon whose circle is 2/3 of the box
