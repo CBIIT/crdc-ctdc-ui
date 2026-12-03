@@ -29,7 +29,9 @@ const TabView = (props) => {
     ...activeFilters,
     ...config.defaultFilters,
   };
-  const { extendedViewConfig } = useExtendedViewConfig(config, mergedActiveFilters);
+  const { extendedViewConfig } = useExtendedViewConfig(
+    config, mergedActiveFilters, dashboardStats[config.count],
+  );
   /*
   * useReducer table state
   * paginated table update data when state change
