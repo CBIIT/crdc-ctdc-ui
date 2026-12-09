@@ -222,7 +222,7 @@ export default (theme) => ({
 
   headerButton: {
     fontFamily: theme.custom.fontFamilySans,
-    width: "273px",
+    width: "100%",
     height: "47px",
     textAlign: "center",
     background: "#E7E5E5",
@@ -291,6 +291,8 @@ export default (theme) => ({
       overflow: "hidden",
       objectFit: "contain",
       display: "block",
+      // match the previous icon's visual size
+      transform: "scale(1.235)",
     },
     [theme.breakpoints.down("md")]: {
       gridColumn: "1",

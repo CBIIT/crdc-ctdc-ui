@@ -31,7 +31,7 @@
     "@material-ui/core": "^4.12.4",
     "@material-ui/data-grid": "*",
     "@material-ui/icons": "^4.9.1",
-    "@material-ui/lab": "*",
+    "@material-ui/lab": "^4.0.0-alpha.61",
     "@svgr/webpack": "4.1.0",
     "axios": "^0.21.1",
     "babel-core": "7.0.0-bridge.0",
@@ -65,8 +65,7 @@
     "isomorphic-fetch": "^2.2.1",
     "js-yaml": "^3.13.1",
     "json-2-csv": "^5.5.6",
-    "line-awesome": "github:icons8/line-awesome",
-    "lodash": "^4.17.20",
+    "lodash": "^4.18.1",
     "marked": "^4.2.3",
     "mini-css-extract-plugin": "0.5.0",
     "optimize-css-assets-webpack-plugin": "5.0.8",
@@ -116,6 +115,12 @@
     "webpack-dev-server": "^3.11.0",
     "webpack-manifest-plugin": "2.0.4",
     "workbox-webpack-plugin": "3.6.3"
+  },
+  "overrides": {
+    "react-smooth": {
+      "lodash": "^4.18.1"
+    },
+    "lodash.template": "^4.18.1"
   },
   "scripts": {
     "start": "NODE_OPTIONS=--openssl-legacy-provider node scripts/start.js",

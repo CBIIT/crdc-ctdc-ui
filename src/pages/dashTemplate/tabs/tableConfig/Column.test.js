@@ -1,11 +1,60 @@
+import { renderToStaticMarkup } from 'react-dom/server';
 import { configColumn, CustomCellView } from './Column';
 import { cellTypes, headerTypes } from '@bento-core/table';
+import { tabContainers } from '../../../../bento/dashboardTabData';
 
 jest.mock("../../../../utils/graphqlClient", () => ({
   client: { query: jest.fn(), mutate: jest.fn() },
 }));
 
 describe('configColumn', () => {
+  const bestResponseColumn = tabContainers.find(({ name }) => name === 'Participants')
+    .columns.find(({ dataField }) => dataField === 'best_response_to_therapy');
+
+  it('renders backend Best Response values without changing the API row', () => {
+    const values = Object.freeze(['Partial Response', 'Complete Response', '', null]);
+    const [column] = configColumn([bestResponseColumn]);
+    expect(column.header).toBe('Best Response');
+    const cell = column.customCellRender({ ...column, best_response_to_therapy: values });
+    expect(renderToStaticMarkup(cell)).toContain('Partial Response, Complete Response');
+    expect(values).toEqual(['Partial Response', 'Complete Response', '', null]);
+  });
+
+  it.each([null, undefined, [], ['', null]])('renders an empty Best Response %j as a blank cell', (value) => {
+    const cell = CustomCellView({ ...bestResponseColumn, best_response_to_therapy: value });
+    expect(cell.props.children).toBe('');
+  });
+
+  it('preserves literal Best Response labels without splitting them', () => {
+    const values = ['Response, with punctuation|detail', 'Unknown'];
+    expect(CustomCellView({ ...bestResponseColumn, best_response_to_therapy: values }).props.children)
+      .toBe('Response, with punctuation|detail, Unknown');
+  });
+
+  it('formats an arbitrary string-list field with the shared column option', () => {
+    const values = Object.freeze([' Label, with comma|pipe ', '', null, 'Second label']);
+    const [column] = configColumn([{
+      dataField: 'custom_labels', header: 'Labels', display: true,
+      cellType: cellTypes.CUSTOM_ELEM, formatList: true,
+    }]);
+    const cell = column.customCellRender({ ...column, custom_labels: values });
+    expect(renderToStaticMarkup(cell)).toContain('Label, with comma|pipe, Second label');
+  });
+
+  it.each([
+    [[0, 42, -3.5], '0, 42, -3.5'],
+    [[' Label ', 42, null, '', {}, ['nested'], false], 'Label, 42, {}, ["nested"], false'],
+    [0, '0'],
+    [[false, true], 'false, true'],
+    [false, 'false'],
+    [true, 'true'],
+    [[{}, ['nested'], null, undefined], '{}, ["nested"]'],
+    [{}, '{}'],
+  ])('formats primitive and mixed list values %j without discarding structured entries', (value, expected) => {
+    const cell = CustomCellView({ dataField: 'custom_labels', formatList: true, custom_labels: value });
+    expect(cell.props.children).toBe(expected);
+  });
+
   it('should include columns with display: true', () => {
     const columns = [
       { dataField: 'name', header: 'Name', display: true, role: cellTypes.DISPLAY },

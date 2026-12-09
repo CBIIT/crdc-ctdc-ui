@@ -8,7 +8,7 @@ import fileDrawerIcon from '../assets/study/file_drawer.svg';
 import photographIcon from '../assets/study/photograph.svg';
 import documentAndPenIcon from '../assets/study/document_and_pen.svg';
 import abstractGraphIcon from '../assets/study/abstract_graph.svg';
-import clipboardWithChecklist from '../assets/study/clipboard_with_checklist.svg'
+import studiesIcon from '../assets/study/studies_icon.svg';
 
 export const tableLayOut = [
   {
@@ -20,8 +20,8 @@ export const tableLayOut = [
 export const pageData = {
   embargoFileIcon: 'https://raw.githubusercontent.com/CBIIT/datacommons-assets/main/icdc/images/svgs/Icon-Embargo-File.svg',
   studyListingIcon: {
-    src: clipboardWithChecklist,
-    alt: 'Clipboard with checklist',
+    src: studiesIcon,
+    alt: 'Studies header icon',
   },
   externalLinkIcon: {
     src: 'https://raw.githubusercontent.com/CBIIT/datacommons-assets/main/ctdc/images/svg/ExternalLinkIcon.svg',
@@ -197,7 +197,7 @@ export const textLabels = {
   },
 };
 
-// --------------- GraphQL query - Retrieve program info --------------
+// --------------- GraphQL query - Retrieve studies --------------
 export const GET_STUDY_DATA_QUERY = gql`{
   getAllStudies {
     study_id
@@ -205,49 +205,12 @@ export const GET_STUDY_DATA_QUERY = gql`{
     participant_file_count
     study_file_count
     image_collection_count
+    image_collection {
+      repository_name
+    }
     # numberOfPublications TODO: Fetch this value from the backend API when it's implemented
     study_type
 
     study_short_name
   }
 }`;
-
-export const GET_STUDY_DATA_INTEROPS_QUERY = gql`
-query search {
-  getInteropData {
-    data{
-      getAllStudies {
-        study_id
-        study_short_name
-        image_collection_count
-        unique_repository
-
-        image_collection: associated_links {
-          associated_link_name
-          associated_link_url
-          metadataIDC {
-            collection_id
-            cancer_type
-            date_updated
-            doi
-            description
-            image_types
-            location
-            species
-            subject_count
-            supporting_data
-          }
-          metadataTCIA{
-            collection
-            aggregate_PatientID
-            aggregate_Modality
-            aggregate_BodyPartExamined
-            aggregate_ImageCount
-            aggregate_ImageBool
-          }
-          }
-        }
-      }
-    }
-  }
-`;
