@@ -19,8 +19,8 @@ const baseProps = {
   description: 'A curated description.',
   externalUrl: 'https://example.com',
   studies: [
-    { study_short_name: 'STUDY-1', study_name: 'Study One' },
-    { study_short_name: 'STUDY-2', study_name: 'Study Two' },
+    { study_id: 'NCT00980460', study_short_name: 'STUDY-1', study_name: 'Study One' },
+    { study_id: 'NCT01026220', study_short_name: 'STUDY-2', study_name: 'Study Two' },
   ],
   image: 'https://example.com/image.png',
   imageAlt: 'Test Program image',
@@ -85,10 +85,10 @@ describe('PortfolioCard', () => {
     expect(screen.queryByText('Go to site')).not.toBeInTheDocument();
   });
 
-  it('navigates to the Study page with affiliated study identifiers when Associated Studies is clicked', () => {
+  it('navigates to the Study page with affiliated study_id values instead of short names when Associated Studies is clicked', () => {
     render(<PortfolioCard {...baseProps} />);
     fireEvent.click(screen.getByRole('button', { name: 'Associated Studies' }));
-    expect(mockHistoryPush).toHaveBeenCalledWith('/studies?studyIds=STUDY-1%2CSTUDY-2');
+    expect(mockHistoryPush).toHaveBeenCalledWith('/studies?studyIds=NCT00980460%2CNCT01026220');
   });
 
   it('renders the program name as a heading', () => {
@@ -125,7 +125,7 @@ describe('PortfolioCard', () => {
         identifier={null}
         description="Studies not affiliated with a program."
         externalUrl=""
-        studies={[{ study_short_name: 'STUDY-3', study_name: 'Study Three' }]}
+        studies={[{ study_id: 'NCT00352534', study_short_name: 'STUDY-3', study_name: 'Study Three' }]}
         image=""
         imageAlt="Initiatives"
       />,
@@ -142,7 +142,7 @@ describe('PortfolioCard', () => {
         identifier={null}
         description="Studies not affiliated with a program."
         externalUrl=""
-        studies={[{ study_short_name: 'STUDY-3', study_name: 'Study Three' }]}
+        studies={[{ study_id: 'NCT00352534', study_short_name: 'STUDY-3', study_name: 'Study Three' }]}
         image=""
         imageAlt="Initiatives"
       />,

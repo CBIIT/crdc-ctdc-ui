@@ -24,7 +24,7 @@ const PortfolioCard = ({
   const detailsPath = isInitiatives ? '/program-details' : `/program-details/${identifier}`;
 
   const studyIds = (studies || [])
-    .map((study) => study.study_short_name)
+    .map((study) => study.study_id)
     .filter(Boolean)
     .join(',');
 

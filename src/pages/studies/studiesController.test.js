@@ -208,14 +208,21 @@ it('renders a successful empty study list', async () => {
   expect(getRows()).toEqual([]);
 });
 
-it('filters enriched study rows by portfolio study short names', async () => {
+it.each([
+  ['NCT00980460', ['NCT00980460']],
+  ['NCT00980460%2CNCT01026220', ['NCT00980460', 'NCT01026220']],
+  ['AHEP0731', []],
+])('filters enriched study rows by study_id for studyIds=%s', async (studyIds, expectedIds) => {
   useQuery.mockReturnValue({ data: { getAllStudies: [
-    { study_id: 'one', study_short_name: 'FIRST', image_collection: [{ repository_name: 'The Cancer Imaging Archive' }] },
-    { study_id: 'two', study_short_name: 'SECOND' },
+    { study_id: 'NCT00980460', study_short_name: 'AHEP0731', image_collection: [{ repository_name: 'The Cancer Imaging Archive' }] },
+    { study_id: 'NCT01026220', study_short_name: 'AHOD0831' },
+    { study_id: 'NCT00352534', study_short_name: 'AREN0532' },
   ] } });
-  await render('/studies?studyIds=FIRST');
-  expect(getRows()).toHaveLength(1);
-  expect(getRows()[0]).toEqual(expect.objectContaining({ study_id: 'one', unique_repository: ['TCIA'] }));
+  await render(`/studies?studyIds=${studyIds}`);
+  expect(getRows().map((study) => study.study_id)).toEqual(expectedIds);
+  if (expectedIds.includes('NCT00980460')) {
+    expect(getRows()[0]).toEqual(expect.objectContaining({ study_id: 'NCT00980460', unique_repository: ['TCIA'] }));
+  }
 });
 
 it.each([null, undefined, {}])('shows unavailable data when the study list is missing: %p', async (data) => {
