@@ -4,6 +4,7 @@ import { act } from 'react-dom/test-utils';
 import { screen } from '@testing-library/dom';
 import '@testing-library/jest-dom';
 import { useQuery } from '@apollo/client';
+import { MemoryRouter } from 'react-router-dom';
 import axios from 'axios';
 import env from '../../utils/env';
 import StudiesContainer from './studiesController';
@@ -26,8 +27,8 @@ const repositoryConfig = `repositories:
     aliases: [The Cancer Imaging Archive]
 `;
 let container;
-const render = async () => {
-  await act(async () => { ReactDOM.render(<StudiesContainer />, container); });
+const render = async (path = '/studies') => {
+  await act(async () => { ReactDOM.render(<MemoryRouter initialEntries={[path]}><StudiesContainer /></MemoryRouter>, container); });
 };
 const getRows = () => Studies.mock.calls[Studies.mock.calls.length - 1][0].data.getAllStudies;
 
@@ -205,6 +206,23 @@ it('renders a successful empty study list', async () => {
   useQuery.mockReturnValue({ data: { getAllStudies: [] } });
   await render();
   expect(getRows()).toEqual([]);
+});
+
+it.each([
+  ['NCT00980460', ['NCT00980460']],
+  ['NCT00980460%2CNCT01026220', ['NCT00980460', 'NCT01026220']],
+  ['AHEP0731', []],
+])('filters enriched study rows by study_id for studyIds=%s', async (studyIds, expectedIds) => {
+  useQuery.mockReturnValue({ data: { getAllStudies: [
+    { study_id: 'NCT00980460', study_short_name: 'AHEP0731', image_collection: [{ repository_name: 'The Cancer Imaging Archive' }] },
+    { study_id: 'NCT01026220', study_short_name: 'AHOD0831' },
+    { study_id: 'NCT00352534', study_short_name: 'AREN0532' },
+  ] } });
+  await render(`/studies?studyIds=${studyIds}`);
+  expect(getRows().map((study) => study.study_id)).toEqual(expectedIds);
+  if (expectedIds.includes('NCT00980460')) {
+    expect(getRows()[0]).toEqual(expect.objectContaining({ study_id: 'NCT00980460', unique_repository: ['TCIA'] }));
+  }
 });
 
 it.each([null, undefined, {}])('shows unavailable data when the study list is missing: %p', async (data) => {
