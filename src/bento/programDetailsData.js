@@ -38,20 +38,7 @@ export const GET_PROGRAM_DETAIL_QUERY = gql`
 // so they are static config here, keyed by program_short_name. Populate as real curated content is supplied.
 // Shape: { hostVideos: [{ title, thumbnail, videoUrl }] } - title is not displayed; it is the thumbnail's alt text and
 // the player's accessible name.
-export const curatedProgramDetailContent = {
-  NCTN: {
-    // TEMP MOCK: stand-in video ("Driving Discovery", NCI) so the Host Video column and player can be reviewed on
-    // live dev data. The thumbnail is YouTube's own image for the video. Replace with the real curated video, or set
-    // hostVideos to [], before release.
-    hostVideos: [
-      {
-        title: 'Driving Discovery',
-        thumbnail: 'https://img.youtube.com/vi/SiFBZtkAwoI/maxresdefault.jpg',
-        videoUrl: 'https://www.youtube.com/watch?v=SiFBZtkAwoI',
-      },
-    ],
-  },
-};
+export const curatedProgramDetailContent = {};
 
 // --------------- Curated Initiatives (no-program variant) content --------------
 export const initiativesDetailContent = {

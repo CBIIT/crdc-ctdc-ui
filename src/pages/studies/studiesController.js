@@ -8,7 +8,7 @@ import { GET_STUDY_DATA_QUERY } from '../../bento/studiesData';
 import { enrichStudyRows, useRepositoryLookup } from './studyRows';
 
 const studiesContainer = () => {
-  // Portfolio's Associated Studies links pass affiliated study_short_name values via ?studyIds= (CTDC-2064)
+  // Portfolio's Associated Studies links pass affiliated study_id values via ?studyIds= (CTDC-2064)
   const location = useLocation();
 
   // Fetch study data
@@ -39,7 +39,7 @@ const studiesContainer = () => {
   if (studyIdsParam) {
     const studyIds = new Set(studyIdsParam.split(','));
     updatedData.getAllStudies = (updatedData.getAllStudies || []).filter(
-      (study) => studyIds.has(study.study_short_name),
+      (study) => studyIds.has(study.study_id),
     );
   }
 
