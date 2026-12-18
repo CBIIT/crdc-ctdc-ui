@@ -176,8 +176,9 @@ const BentoFacetFilter = ({
             />
           )}
           onClick={collapseHandler}
-          id={section}
-          className={hasArrowDropDownIcon ? classes.customExpansionPanelSummaryRoot : {}}
+          id={name}
+          className={clsx(hasArrowDropDownIcon && classes.customExpansionPanelSummaryRoot,
+            name === 'Filter by Therapies' && classes.therapySectionSummary)}
         >
           <div className={classes.sectionSummaryTextContainer}>
             {name}
@@ -216,7 +217,8 @@ const BentoFacetFilter = ({
             />
           )}
           id={facet.label}
-          className={classes.customExpansionPanelSummaryRootView}
+          className={clsx(classes.customExpansionPanelSummaryRootView,
+            facet.section === 'Filter by Therapies' && classes.therapyFacetSummary)}
         >
           <div
             id={facet.label}

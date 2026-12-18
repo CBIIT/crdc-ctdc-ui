@@ -74,7 +74,7 @@ export default (theme) => ({
   // ---- Info panel: outer wrapper ----
   infoPanelContainer: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+    gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
     marginTop: '28px',
     marginBottom: '10px',
     [theme.breakpoints.down('md')]: {
@@ -85,7 +85,7 @@ export default (theme) => ({
     },
   },
 
-  // On tablets, Therapy occupies the left column below Demographics.
+  // Keep the two summary sections readable on smaller screens.
   infoPanelSection: {
     minWidth: 0,
     padding: '0px 24px 32px',
@@ -167,6 +167,13 @@ export default (theme) => ({
   },
 
   // ---- Table sections ----
+  // Scope the new content-frame measurements to Therapies. The associated
+  // tables retain their existing layout and behavior (CTDC-2337).
+  therapySection: {
+    '&&': { paddingLeft: '30px', paddingRight: '30px', paddingBottom: '70px' },
+  },
+  therapySectionTitle: { '&&': { top: '50px', left: '50px', lineHeight: '24px' } },
+  therapyTableWrapper: { minHeight: '94px', backgroundColor: '#FFFFFF' },
   tableSection: {
     paddingBottom: '0px',
     backgroundColor: '#E1EEEC',

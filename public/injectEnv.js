@@ -5,7 +5,8 @@ window.injectedEnv = {
   REACT_APP_APPLICATION_VERSION: 'YYYY_MM_DD/HH:MM',
 
   // Services API End Points:
-  REACT_APP_BACKEND_API: 'https://clinical-dev.datacommons.cancer.gov/v1/graphql/',
+  // REACT_APP_BACKEND_API: 'https://clinical-dev.datacommons.cancer.gov/v1/graphql/',
+  REACT_APP_BACKEND_API: 'http://localhost:8080/v1/graphql/',
   REACT_APP_BACKEND_PUBLIC_API: 'https://4250bc0d-7018-4a95-bffb-d4dceb96fb4d.mock.pstmn.io/v1/graphql',
   REACT_APP_FILE_SERVICE_API: 'https://clinical-dev.datacommons.cancer.gov/api/files/',
   REACT_APP_AUTH_SERVICE_API: 'https://clinical-dev.datacommons.cancer.gov/api/auth/',
@@ -18,7 +19,6 @@ window.injectedEnv = {
   REACT_APP_INTEROP_SERVICE_VERSION: '5.0.0',
 
   REACT_APP_USER_SERVICE_API: 'http://localhost:3000/api/users/',
-  REACT_APP_LOGIN_URL: 'https://nci-crdc-staging.datacommons.io/user/oauth2/authorize?client_id=HADoUzN9BWzbzwxdu0soRvRHSnegiWaoShVhB09O&response_type=code&redirect_uri=http://localhost:3000/login&scope=openid%20user',
 
   REACT_APP_RAS_AUTHORIZE_URL: 'https://stsstg.nih.gov/auth/oauth/v2/authorize?client_id=b0714287-43ee-479f-b151-8e58f3622899&response_type=code&redirect_uri=https%3A%2F%2Fclinical-dev.datacommons.cancer.gov%2Fapi%2Fauth%2Fcallback&scope=openid%20profile%20email%20ga4gh_passport_v1%20researcher_role%20federated_identities_ial2%20federated_identities%20federated_sources%20source',
   REACT_APP_RAS_BROWSER_LOGOUT_URL: 'https://authtest.nih.gov/siteminderagent/smlogoutredirector.asp?target=https://clinical-dev.datacommons.cancer.gov/',

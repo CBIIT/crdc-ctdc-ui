@@ -43,6 +43,8 @@ const theme = {
     },
     MuiListItem: {
       root: {
+        '&.filter_by_therapiesCheckedEven': { backgroundColor: '#FFF2EA' },
+        '&.filter_by_therapiesCheckedOdd': { backgroundColor: '#FFF9F5' },
         '&.filter_by_participantsCheckedEven': {
           backgroundColor: '#E8F7DC',
         },

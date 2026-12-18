@@ -2,6 +2,7 @@ import { sortType, InputTypes } from '@bento-core/facet-filter';
 import { DEFAULT_VALUE, ENABLE_LOCAL_FIND } from './siteWideConfig';
 
 const CASES = 'Filter by Participants';
+const THERAPIES = 'Filter by Therapies';
 const SAMPLES = 'Filter by Biospecimens';
 const FILES = 'Filter by Data Files';
 const GROUP = 'group';
@@ -22,6 +23,7 @@ export const facetSectionVariables = {
     hasSearch: ENABLE_LOCAL_FIND,
     hasArrowDropDownIcon: false,
   },
+  'Filter by Therapies': { isExpanded: true },
   'Filter by Biospecimens': {
     isExpanded: true,
   },
@@ -139,10 +141,10 @@ export const facetsConfig = [
     defaultValue: DEFAULT_VALUE,
   },
   {
-    section: CASES,
+    section: THERAPIES,
     label: 'Therapy',
-    apiPath: 'participantCountBySingleTherapyCombination',
-    apiForFiltering: 'filterParticipantCountBySingleTherapyCombination',
+    apiPath: 'therapyCountByTherapy',
+    apiForFiltering: 'filterTherapyCountByTherapy',
     datafield: 'therapy_string',
     field: GROUP,
     count: COUNT,
@@ -151,13 +153,13 @@ export const facetsConfig = [
     show: true,
     defaultValue: DEFAULT_VALUE,
 
-    displayFacetCount: false,
+    displayFacetCount: true,
   },
   {
-    section: CASES,
+    section: THERAPIES,
     label: 'Therapy Type',
-    apiPath: 'participantCountByTherapyType',
-    apiForFiltering: 'filterParticipantCountByTherapyType',
+    apiPath: 'therapyCountByTherapyType',
+    apiForFiltering: 'filterTherapyCountByTherapyType',
     datafield: 'therapy_type',
     field: GROUP,
     count: COUNT,
@@ -165,13 +167,13 @@ export const facetsConfig = [
     sort_type: sortType.ALPHABET,
     show: true,
     defaultValue: DEFAULT_VALUE,
-    displayFacetCount: false,
+    displayFacetCount: true,
   },
   {
-    section: CASES,
+    section: THERAPIES,
     label: 'Therapy Category',
-    apiPath: 'participantCountByTherapyCategory',
-    apiForFiltering: 'filterParticipantCountByTherapyCategory',
+    apiPath: 'therapyCountByTherapyCategory',
+    apiForFiltering: 'filterTherapyCountByTherapyCategory',
     datafield: 'therapy_category',
     field: GROUP,
     count: COUNT,
@@ -182,10 +184,10 @@ export const facetsConfig = [
     displayFacetCount: true,
   },
   {
-    section: CASES,
+    section: THERAPIES,
     label: 'Best Response',
-    apiPath: 'participantCountByBestResponseToTherapy',
-    apiForFiltering: 'filterParticipantCountByBestResponseToTherapy',
+    apiPath: 'therapyCountByBestResponseToTherapy',
+    apiForFiltering: 'filterTherapyCountByBestResponseToTherapy',
     datafield: 'best_response_to_therapy',
     field: GROUP,
     count: COUNT,

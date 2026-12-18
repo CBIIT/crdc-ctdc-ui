@@ -1,4 +1,5 @@
 import React from 'react';
+import { Tooltip } from '@material-ui/core';
 import { withStyles } from '@material-ui/core';
 
 const MAX_STATS_ALLOWED = 7; // Maximum number of stats allowed
@@ -96,7 +97,8 @@ const StatsBar = ({
     const titleId = `statsbar_title_${index + 1}`;
 
     return (
-      <div className={classes.statsGroup}>
+      <Tooltip title={stat.tooltip || ''}>
+      <div className={classes.statsGroup} tabIndex={stat.tooltip ? 0 : undefined}>
         <StatsBarIcon
           alt={stat.statIconAlt}
           src={stat.statIconSrc}
@@ -109,6 +111,7 @@ const StatsBar = ({
           val={stat.val}
         />
       </div>
+      </Tooltip>
     );
   };
 
@@ -118,6 +121,7 @@ const StatsBar = ({
         <div className={classes.box}>
           {truncatedListOfStats.map((stat, index) => (
             <StatsBarGroup
+              key={stat.name}
               index={index}
               stat={stat}
             />

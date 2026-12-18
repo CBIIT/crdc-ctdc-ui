@@ -139,6 +139,7 @@ export const globalStatsData = [
   },
   {
     statTitle: 'THERAPIES',
+    tooltip: 'Unique drugs or drug combinations received',
     type: 'field',
     statAPI: 'numberOfTherapies',
     statIconSrc: 'https://raw.githubusercontent.com/CBIIT/datacommons-assets/main/ctdc/images/svg/ExploreStatsBarTargetedTherapiesIcon.svg',
@@ -173,7 +174,7 @@ export const GET_GLOBAL_STATS_DATA_QUERY = gql`
     $race: [String],
     $ethnicity: [String],
     $carcinogen_exposure: [String],
-    $therapy_string: [String],
+    $therapy_name: [String],
     $therapy_type: [String],
     $therapy_category: [String],
 
@@ -198,7 +199,7 @@ export const GET_GLOBAL_STATS_DATA_QUERY = gql`
       race: $race
       ethnicity: $ethnicity
       carcinogen_exposure: $carcinogen_exposure
-      therapy_string: $therapy_string
+      therapy_name: $therapy_name
       therapy_type: $therapy_type
       therapy_category: $therapy_category
 
@@ -228,7 +229,7 @@ export const GET_GLOBAL_STATS_DATA_QUERY = gql`
       race: $race
       ethnicity: $ethnicity
       carcinogen_exposure: $carcinogen_exposure
-      therapy_string: $therapy_string
+      therapy_name: $therapy_name
       therapy_type: $therapy_type
       therapy_category: $therapy_category
 
@@ -253,7 +254,7 @@ export const GET_GLOBAL_STATS_DATA_QUERY = gql`
       race: $race
       ethnicity: $ethnicity
       carcinogen_exposure: $carcinogen_exposure
-      therapy_string: $therapy_string
+      therapy_name: $therapy_name
       therapy_type: $therapy_type
       therapy_category: $therapy_category
 

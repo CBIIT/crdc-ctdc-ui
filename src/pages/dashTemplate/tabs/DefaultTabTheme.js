@@ -2,42 +2,41 @@ export const customTheme = {
   MuiTabs: {
     root: {
       borderBottom: '10px solid #41789D',
+      minWidth: 0,
     },
+    scroller: { overflowX: 'auto !important' },
   },
   MuiTab: {
     root: {
-      marginTop: '15px',
-      color: '#6B6B6B',
+      marginTop: '39px',
+      color: '#4D4D4D',
       height: '45px',
+      minHeight: '45px',
       overflow: 'hidden',
       background: '#EAEAEA',
       borderTop: '1px solid black',
       borderLeft: '1px solid black',
       borderRight: '1px solid black',
-      fontWeight: '500',
+      fontWeight: 300,
       lineHeight: '24px',
-      letterSpacing: '0.25px',
+      letterSpacing: '0',
       marginRight: '10px',
       fontSize: '20px',
       width: '250px',
+      minWidth: '250px',
       textTransform: 'none',
-      fontFamily: 'Inter',
+      fontFamily: 'Open Sans, sans-serif',
+      whiteSpace: 'nowrap',
 
       '&.participants': {
-        color: '#000000',
-      },
-      '&.biospecimens': {
-        color: '#000000'
-      },
-      '&.files': {
-        color: '#000000',
-      },
-      '&.study_files': {
-        color: '#000000',
+        width: '263px',
+        minWidth: '263px',
       },
       
       '&.Mui-selected': {
-        fontWeight: '500',
+        fontWeight: 300,
+        '&.therapies': { background: '#F4F4F4', color: '#843806', borderTop: '1px solid black',
+          '&:before': { content: '""', position: 'absolute', top: 0, left: 0, right: 0, height: 5, background: '#EF660B' } },
         '&.participants': {
           background: '#D7F2EB',
           color: '#26785F',
@@ -59,6 +58,8 @@ export const customTheme = {
           borderTop: '5px solid #39C0F0',
         },
       },
+      '& span.therapies_count': { fontFamily: 'Roboto', fontWeight: 400, marginLeft: '5px', fontSize: '16px' },
+      '&.therapies': { whiteSpace: 'nowrap' },
       '& span.participants_count': {
         fontFamily: 'Roboto',
         fontWeight: '400',

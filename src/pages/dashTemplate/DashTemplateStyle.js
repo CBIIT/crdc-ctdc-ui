@@ -20,10 +20,11 @@ export default () => ({
     display: 'flex',
     maxWidth: '1800px',
     margin: 'auto',
-    padding: '0 32px',
+    width: '100%',
   },
   sideBar: {
     width: '300px',
+    flex: '0 0 300px',
     maxHeight: '1300px',
     overflowX: 'hidden',
     backgroundColor: 'transparent',
@@ -33,6 +34,8 @@ export default () => ({
   },
   rightContent: {
     width: 'calc(100% - 300px)',
+    minWidth: 0,
+    flex: '1 1 auto',
     position: 'relative',
     borderRight: 'thin solid #B1B1B1',
     borderLeft: 'thin solid #B1B1B1',

@@ -112,7 +112,7 @@ query search_for_therapy (
   $race: [String], 
   $ethnicity: [String],
   $carcinogen_exposure: [String], 
-  $therapy_string: [String],
+  $therapy_name: [String],
   $therapy_type: [String],
   $therapy_category: [String],
   $best_response_to_therapy: [String],
@@ -134,7 +134,7 @@ query search_for_therapy (
     race: $race
     ethnicity: $ethnicity
     carcinogen_exposure: $carcinogen_exposure
-    therapy_string: $therapy_string
+    therapy_name: $therapy_name
     therapy_type: $therapy_type
     therapy_category: $therapy_category
     best_response_to_therapy: $best_response_to_therapy
@@ -147,7 +147,7 @@ query search_for_therapy (
     data_file_format: $data_file_format
   ) {
     # Excludes the name filter itself so A and B can expand to A|B when supported.
-    filterParticipantCountBySingleTherapyCombinationForFacet {
+    filterTherapyCountByTherapy {
       group
       subjects
     }
@@ -167,7 +167,7 @@ query search(
   $race: [String],
   $ethnicity: [String],
   $carcinogen_exposure: [String],
-  $therapy_string: [String],
+  $therapy_name: [String],
   $therapy_type: [String],
   $therapy_category: [String],
   $best_response_to_therapy: [String],
@@ -191,7 +191,7 @@ query search(
     race: $race
     ethnicity: $ethnicity
     carcinogen_exposure: $carcinogen_exposure
-    therapy_string: $therapy_string
+    therapy_name: $therapy_name
     therapy_type: $therapy_type
     therapy_category: $therapy_category
     best_response_to_therapy: $best_response_to_therapy
@@ -206,6 +206,7 @@ query search(
     numberOfStudies
     numberOfParticipants
     numberOfDiagnoses
+    numberOfTherapyByDose
     numberOfTherapies
     numberOfSpecimens
     numberOfFiles
@@ -351,19 +352,14 @@ query search(
       group
       subjects
     }
-    participantCountBySingleTherapyCombination {
-      group
-      subjects
-    }
-    participantCountBySingleTherapyCombinationForFacet {
-      group
-      subjects
-    }
-    filterParticipantCountBySingleTherapyCombinationForFacet {
-      group
-      subjects
-    }
-    filterParticipantCountBySingleTherapyCombination {
+    therapyCountByTherapy { group subjects }
+    therapyCountByTherapyType { group subjects }
+    filterTherapyCountByTherapyType { group subjects }
+    therapyCountByTherapyCategory { group subjects }
+    filterTherapyCountByTherapyCategory { group subjects }
+    therapyCountByBestResponseToTherapy { group subjects }
+    filterTherapyCountByBestResponseToTherapy { group subjects }
+    filterTherapyCountByTherapy {
       group
       subjects
     }
@@ -427,7 +423,7 @@ query search(
     race: $race
     ethnicity: $ethnicity
     carcinogen_exposure: $carcinogen_exposure
-    therapy_string: $therapy_string
+    therapy_name: $therapy_name
     therapy_type: $therapy_type
     therapy_category: $therapy_category
     best_response_to_therapy: $best_response_to_therapy
@@ -453,7 +449,7 @@ query search(
     race: $race
     ethnicity: $ethnicity
     carcinogen_exposure: $carcinogen_exposure
-    therapy_string: $therapy_string
+    therapy_name: $therapy_name
     therapy_type: $therapy_type
     therapy_category: $therapy_category
     best_response_to_therapy: $best_response_to_therapy
@@ -483,7 +479,7 @@ export const GET_PARTICIPANTS_OVERVIEW_QUERY = gql`
     $race: [String],
     $ethnicity: [String],
     $carcinogen_exposure: [String],
-    $therapy_string: [String],
+    $therapy_name: [String],
     $therapy_type: [String],
     $therapy_category: [String],
     $best_response_to_therapy: [String],
@@ -510,7 +506,7 @@ export const GET_PARTICIPANTS_OVERVIEW_QUERY = gql`
       race: $race
       ethnicity: $ethnicity
       carcinogen_exposure: $carcinogen_exposure
-      therapy_string: $therapy_string
+      therapy_name: $therapy_name
       therapy_type: $therapy_type
       therapy_category: $therapy_category
       best_response_to_therapy: $best_response_to_therapy
@@ -561,7 +557,7 @@ export const GET_BIOSPECIMENS_OVERVIEW_QUERY = gql`
     $race: [String],
     $ethnicity: [String],
     $carcinogen_exposure: [String],
-    $therapy_string: [String],
+    $therapy_name: [String],
     $therapy_type: [String],
     $therapy_category: [String],
     $best_response_to_therapy: [String],
@@ -588,7 +584,7 @@ export const GET_BIOSPECIMENS_OVERVIEW_QUERY = gql`
       race: $race
       ethnicity: $ethnicity
       carcinogen_exposure: $carcinogen_exposure
-      therapy_string: $therapy_string
+      therapy_name: $therapy_name
       therapy_type: $therapy_type
       therapy_category: $therapy_category
       best_response_to_therapy: $best_response_to_therapy
@@ -635,7 +631,7 @@ export const GET_FILES_OVERVIEW_QUERY = gql`
     $race: [String],
     $ethnicity: [String],
     $carcinogen_exposure: [String],
-    $therapy_string: [String],
+    $therapy_name: [String],
     $therapy_type: [String],
     $therapy_category: [String],
     $best_response_to_therapy: [String],
@@ -663,7 +659,7 @@ export const GET_FILES_OVERVIEW_QUERY = gql`
       race: $race
       ethnicity: $ethnicity
       carcinogen_exposure: $carcinogen_exposure
-      therapy_string: $therapy_string
+      therapy_name: $therapy_name
       therapy_type: $therapy_type
       therapy_category: $therapy_category
       best_response_to_therapy: $best_response_to_therapy
@@ -709,7 +705,7 @@ query participant_data_files(
   $race: [String],
   $ethnicity: [String],
   $carcinogen_exposure: [String],
-  $therapy_string: [String],
+  $therapy_name: [String],
   $therapy_type: [String],
   $therapy_category: [String],
   $best_response_to_therapy: [String],
@@ -736,7 +732,7 @@ query participant_data_files(
       race: $race
       ethnicity: $ethnicity
       carcinogen_exposure: $carcinogen_exposure
-      therapy_string: $therapy_string
+      therapy_name: $therapy_name
       therapy_type: $therapy_type
       therapy_category: $therapy_category
       best_response_to_therapy: $best_response_to_therapy
@@ -773,7 +769,7 @@ query biospecimenAddAllToCart(
   $race: [String],
   $ethnicity: [String],
   $carcinogen_exposure: [String],
-  $therapy_string: [String],
+  $therapy_name: [String],
   $therapy_type: [String],
   $therapy_category: [String],
   $best_response_to_therapy: [String],
@@ -802,7 +798,7 @@ query biospecimenAddAllToCart(
     race: $race
     ethnicity: $ethnicity
     carcinogen_exposure: $carcinogen_exposure
-    therapy_string: $therapy_string
+    therapy_name: $therapy_name
     therapy_type: $therapy_type
     therapy_category: $therapy_category
     best_response_to_therapy: $best_response_to_therapy
@@ -838,7 +834,7 @@ query fileAddSelectedToCart(
   $race: [String],
   $ethnicity: [String],
   $carcinogen_exposure: [String],
-  $therapy_string: [String],
+  $therapy_name: [String],
   $therapy_type: [String],
   $therapy_category: [String],
   $best_response_to_therapy: [String],
@@ -868,7 +864,7 @@ query fileAddSelectedToCart(
     race: $race
     ethnicity: $ethnicity
     carcinogen_exposure: $carcinogen_exposure
-    therapy_string: $therapy_string
+    therapy_name: $therapy_name
     therapy_type: $therapy_type
     therapy_category: $therapy_category
     best_response_to_therapy: $best_response_to_therapy
@@ -903,7 +899,7 @@ query participant_data_files(
   $race: [String],
   $ethnicity: [String],
   $carcinogen_exposure: [String],
-  $therapy_string: [String],
+  $therapy_name: [String],
   $therapy_type: [String],
   $therapy_category: [String],
   $best_response_to_therapy: [String],
@@ -930,7 +926,7 @@ query participant_data_files(
       race: $race
       ethnicity: $ethnicity
       carcinogen_exposure: $carcinogen_exposure
-      therapy_string: $therapy_string
+      therapy_name: $therapy_name
       therapy_type: $therapy_type
       therapy_category: $therapy_category
       best_response_to_therapy: $best_response_to_therapy
@@ -964,7 +960,7 @@ export const GET_ALL_FILE_IDS_FOR_BIOSPECIMENS = gql`
     $race: [String],
     $ethnicity: [String],
     $carcinogen_exposure: [String],
-    $therapy_string: [String],
+    $therapy_name: [String],
     $therapy_type: [String],
     $therapy_category: [String],
     $best_response_to_therapy: [String],
@@ -991,7 +987,7 @@ export const GET_ALL_FILE_IDS_FOR_BIOSPECIMENS = gql`
       race: $race
       ethnicity: $ethnicity
       carcinogen_exposure: $carcinogen_exposure
-      therapy_string: $therapy_string
+      therapy_name: $therapy_name
       therapy_type: $therapy_type
       therapy_category: $therapy_category
       best_response_to_therapy: $best_response_to_therapy
@@ -1025,7 +1021,7 @@ query fileAddAllToCart(
   $race: [String],
   $ethnicity: [String],
   $carcinogen_exposure: [String],
-  $therapy_string: [String],
+  $therapy_name: [String],
   $therapy_type: [String],
   $therapy_category: [String],
   $best_response_to_therapy: [String],
@@ -1053,7 +1049,7 @@ query fileAddAllToCart(
     race: $race
     ethnicity: $ethnicity
     carcinogen_exposure: $carcinogen_exposure
-    therapy_string: $therapy_string
+    therapy_name: $therapy_name
     therapy_type: $therapy_type
     therapy_category: $therapy_category
     best_response_to_therapy: $best_response_to_therapy
@@ -1120,7 +1116,7 @@ export const GET_STUDY_FILES_OVERVIEW_QUERY = gql`
     # $race: [String],
     # $ethnicity: [String],
     # $carcinogen_exposure: [String],
-    # $therapy_string: [String], ## Replace: $targeted_therapy: [String],
+    # $therapy_name: [String], ## Replace: $targeted_therapy: [String],
 
     # $anatomical_collection_site: [String],
     # $tissue_category: [String],
@@ -1146,7 +1142,7 @@ export const GET_STUDY_FILES_OVERVIEW_QUERY = gql`
       # race: $race
       # ethnicity: $ethnicity
       # carcinogen_exposure: $carcinogen_exposure
-      # therapy_string: $therapy_string ## Replace: targeted_therapy: $targeted_therapy
+      # therapy_name: $therapy_name ## Replace: targeted_therapy: $targeted_therapy
 
       # anatomical_collection_site: $anatomical_collection_site
       # tissue_category: $tissue_category
@@ -1185,7 +1181,7 @@ query studyFileAddSelectedToCart(
   # $race: [String],
   # $ethnicity: [String],
   # $carcinogen_exposure: [String],
-  # $therapy_string: [String], ## Replace: $targeted_therapy: [String],
+  # $therapy_name: [String], ## Replace: $targeted_therapy: [String],
 
   # $anatomical_collection_site: [String],
   # $tissue_category: [String],
@@ -1212,7 +1208,7 @@ query studyFileAddSelectedToCart(
     # race: $race
     # ethnicity: $ethnicity
     # carcinogen_exposure: $carcinogen_exposure
-    # therapy_string: $therapy_string ## Replace: targeted_therapy: $targeted_therapy
+    # therapy_name: $therapy_name ## Replace: targeted_therapy: $targeted_therapy
 
     # anatomical_collection_site: $anatomical_collection_site
     # tissue_category: $tissue_category
@@ -1246,7 +1242,7 @@ query studyFileAddAllToCart(
   # $race: [String],
   # $ethnicity: [String],
   # $carcinogen_exposure: [String],
-  # $therapy_string: [String], ## Replace: $targeted_therapy: [String],
+  # $therapy_name: [String], ## Replace: $targeted_therapy: [String],
 
   # $anatomical_collection_site: [String],
   # $tissue_category: [String],
@@ -1272,7 +1268,7 @@ query studyFileAddAllToCart(
     # race: $race
     # ethnicity: $ethnicity
     # carcinogen_exposure: $carcinogen_exposure
-    # therapy_string: $therapy_string ## Replace: targeted_therapy: $targeted_therapy
+    # therapy_name: $therapy_name ## Replace: targeted_therapy: $targeted_therapy
 
     # anatomical_collection_site: $anatomical_collection_site
     # tissue_category: $tissue_category
@@ -1394,33 +1390,6 @@ export const tabContainers = [
         cellType: cellTypes.CUSTOM_ELEM,
         formatList: true,
       },
-      {
-        dataField: 'therapy_name',
-        header: 'Therapy',
-        display: true,
-        tooltipText: 'sort',
-        role: cellTypes.DISPLAY,
-        cellType: cellTypes.CUSTOM_ELEM,
-        formatList: true,
-      },
-      {
-        dataField: 'therapy_category',
-        header: 'Therapy Category',
-        display: true,
-        tooltipText: 'sort',
-        role: cellTypes.DISPLAY,
-        cellType: cellTypes.CUSTOM_ELEM,
-        formatList: true,
-      },
-      {
-        dataField: 'best_response_to_therapy',
-        header: 'Best Response',
-        display: true,
-        tooltipText: 'sort',
-        role: cellTypes.DISPLAY,
-        cellType: cellTypes.CUSTOM_ELEM,
-        formatList: true,
-      },
     ],
     id: 'participants_tab',
     tableID: 'participants_tab_table',
@@ -1435,6 +1404,14 @@ export const tabContainers = [
     addAllFilesResponseKeys: ['participant_data_files', 'data_file_uuid'],
     addAllFileQuery: GET_ALL_FILE_IDS_FOR_PARTICIPANTS,
     addSelectedFilesQuery: GET_FILE_IDS_FOR_SELECTED_PARTICIPANTS,
+  },
+  {
+    name: 'Therapies',
+    count: 'numberOfTherapyByDose',
+    id: 'therapies_tab',
+    isTherapy: true,
+    defaultSortField: 'participant_id',
+    defaultSortDirection: 'asc',
   },
   {
     name: 'Biospecimens',

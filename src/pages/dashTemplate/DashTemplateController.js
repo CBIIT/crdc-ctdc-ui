@@ -26,7 +26,9 @@ const DashTemplateController = (props) => {
   return (
     <>
       {loading && <LinearProgress aria-label="Updating Explore results" />}
-      <DashTemplateView dashData={dashData} activeFilters={activeFilters} />
+      <div aria-busy={loading} inert={loading ? "" : undefined} style={loading ? { pointerEvents: "none", opacity: 0.65 } : undefined}>
+        <DashTemplateView dashData={dashData} activeFilters={activeFilters} />
+      </div>
     </>
   );
 };

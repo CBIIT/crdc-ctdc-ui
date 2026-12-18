@@ -25,13 +25,13 @@ export default () => ({
     marginTop: '0px',
     marginLeft: '8px',
     color: '#4B78A0',
-    fontSize: 14,
+    fontSize: 12,
   },
   resetTextDisabled: {
     marginTop: '0px',
     marginLeft: '8px',
     color: '#4E575F',
-    fontSize: 14,
+    fontSize: 12,
   },
   cases: {
     height: '5px',
@@ -108,6 +108,22 @@ export default () => ({
     fontFamily: 'Nunito',
     fontSize: '14px',
   },
+  therapySectionSummary: {
+    borderTop: '4px solid #EF660B',
+    minHeight: 60,
+    paddingTop: 0,
+    '&.Mui-expanded': { minHeight: 60 },
+    '& [class*="MuiAccordionSummary-content"]': { margin: 0 },
+    '& [class*="MuiAccordionSummary-expandIcon"]': { padding: 0, width: 26, marginRight: 3 },
+  },
+  therapyFacetSummary: {
+    '&&': { minHeight: 45, height: 45, padding: '5px 10px', boxSizing: 'border-box' },
+    '&&.Mui-expanded': { minHeight: 45 },
+    '& [class*="MuiAccordionSummary-content"]': { margin: 0 },
+    '& [class*="MuiAccordionSummary-expandIcon"]': { padding: 5, marginRight: 0, width: 36 },
+    '& $sectionSummaryText': { fontFamily: 'Roboto, sans-serif', fontWeight: 500, marginLeft: 0 },
+  },
+  "activeFacetFilter_by_Therapies": { color: "#843806" },
   "activeFacetFilter_by_Participants": {
     color: '#076448',
   },

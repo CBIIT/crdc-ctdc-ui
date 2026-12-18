@@ -7,6 +7,7 @@ const StatsView = ({ data }) => {
   // Incorporate data into the stats array
   const stats = globalStatsData.map((e) => ({
     name: e.statTitle,
+    tooltip: e.tooltip,
     val: data[e.statAPI] ?? 0, // Default to 0 if undefined/null
     statIconSrc: e.statIconSrc,
     statIconAlt: e.statIconAlt,
