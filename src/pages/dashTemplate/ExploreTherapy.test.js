@@ -208,17 +208,18 @@ describe('Explore Therapy CSV request', () => {
     '%s exports every returned row for the current filters with its shipped configuration', async (_name, tab) => {
       const rows = Array.from({ length: 25 }, (_, index) => ({ [tab.dataKey]: `filtered-${index}` }));
       client.query.mockResolvedValue({ data: { [tab.paginationAPIField]: rows } });
-      const DownloadProbe = ({ queryVariables }) => {
-        const { extendedViewConfig } = useExtendedViewConfig(tab, queryVariables);
+      const DownloadProbe = ({ queryVariables, totalRecords }) => {
+        const { extendedViewConfig } = useExtendedViewConfig(tab, queryVariables, totalRecords);
         return <DownloadButton download={extendedViewConfig.download} queryVariables={queryVariables} server />;
       };
-      const { container, rerender } = render(<DownloadProbe queryVariables={filters(['A'])} />);
+      const { container, rerender } = render(<DownloadProbe queryVariables={filters(['A'])} totalRecords={100} />);
       const currentFilters = Object.freeze({ ...filters(['', 'A|B']), offset: 20, first: 10 });
-      rerender(<DownloadProbe queryVariables={currentFilters} />);
+      rerender(<DownloadProbe queryVariables={currentFilters} totalRecords={rows.length} />);
       await act(async () => { container.querySelector('button').click(); });
+      expect(client.query).toHaveBeenCalledTimes(1);
       expect(client.query).toHaveBeenCalledWith({
         query: tab.api,
-        variables: { ...currentFilters, ...tab.defaultFilters, offset: 0, first: 10000 },
+        variables: { ...currentFilters, ...tab.defaultFilters, offset: 0, first: rows.length },
       });
       expect(downloadCsvString).toHaveBeenCalledTimes(1);
       const [csv] = downloadCsvString.mock.calls[0];
@@ -235,14 +236,14 @@ describe('Explore Therapy CSV request', () => {
       client.query.mockResolvedValue({ data: { [tab.paginationAPIField]: [] } });
       const currentFilters = { study_short_name: ['study-with-no-matching-rows'] };
       const DownloadProbe = () => {
-        const { extendedViewConfig } = useExtendedViewConfig(tab, currentFilters);
+        const { extendedViewConfig } = useExtendedViewConfig(tab, currentFilters, 0);
         return <DownloadButton download={extendedViewConfig.download} queryVariables={currentFilters} server />;
       };
       const { container } = render(<DownloadProbe />);
       await act(async () => { container.querySelector('button').click(); });
       expect(client.query).toHaveBeenCalledWith({
         query: tab.api,
-        variables: { ...currentFilters, ...tab.defaultFilters, offset: 0, first: 10000 },
+        variables: { ...currentFilters, ...tab.defaultFilters, offset: 0, first: 0 },
       });
       expect(downloadCsvString).toHaveBeenCalledTimes(1);
       const columns = tab.columns.filter((column) => column.dataField && (column.display || column.hiddenByDefault));
@@ -261,7 +262,7 @@ describe('Explore Therapy CSV request', () => {
       };
       client.query.mockResolvedValue({ data: { [tab.paginationAPIField]: [{ participant_id: 'test-row' }] } });
       const DownloadProbe = ({ queryVariables }) => {
-        const { extendedViewConfig } = useExtendedViewConfig(config, queryVariables);
+        const { extendedViewConfig } = useExtendedViewConfig(config, queryVariables, 1);
         return <DownloadButton download={extendedViewConfig.download} queryVariables={queryVariables} server />;
       };
       const { container, rerender } = render(<DownloadProbe queryVariables={filters(['A'])} />);
@@ -273,7 +274,7 @@ describe('Explore Therapy CSV request', () => {
       expect(client.query).toHaveBeenCalledWith({
         query: tab.api,
         variables: {
-          ...(applyActiveFilters ? currentFilters : {}), ...tab.defaultFilters, offset: 0, first: 10000,
+          ...(applyActiveFilters ? currentFilters : {}), ...tab.defaultFilters, offset: 0, first: 1,
         },
       });
       expect(downloadCsvString).toHaveBeenCalledTimes(1);
@@ -298,7 +299,7 @@ describe('Explore Therapy CSV request', () => {
           download: { ...participants.extendedViewConfig.download, applyActiveFilters: true },
         },
       };
-      const { extendedViewConfig } = useExtendedViewConfig(config, queryVariables);
+      const { extendedViewConfig } = useExtendedViewConfig(config, queryVariables, rows.length);
       return <DownloadButton download={extendedViewConfig.download} table={table} queryVariables={queryVariables} server />;
     };
     const { container, rerender } = render(<DownloadProbe queryVariables={filters(['A'])} />);
@@ -306,7 +307,7 @@ describe('Explore Therapy CSV request', () => {
     rerender(<DownloadProbe queryVariables={currentFilters} />);
     await act(async () => { container.querySelector('button').click(); });
     expect(client.query).toHaveBeenCalledWith({
-      query: participants.api, variables: { ...currentFilters, offset: 0, first: 10000 },
+      query: participants.api, variables: { ...currentFilters, offset: 0, first: rows.length },
     });
     const [csv, filename] = downloadCsvString.mock.calls[0];
     expect(filename).toMatch(/^CTDC_Participants_download .*\.csv$/);
@@ -326,7 +327,7 @@ describe('Explore Therapy CSV request', () => {
     const errorLog = jest.spyOn(console, 'error').mockImplementation(() => {});
     client.query.mockRejectedValue(new Error('Backend unavailable'));
     const DownloadProbe = () => {
-      const { extendedViewConfig } = useExtendedViewConfig(participants, filters());
+      const { extendedViewConfig } = useExtendedViewConfig(participants, filters(), 1);
       return <DownloadButton download={extendedViewConfig.download} queryVariables={{}} server />;
     };
     const { container } = render(<DownloadProbe />);
@@ -334,4 +335,34 @@ describe('Explore Therapy CSV request', () => {
     expect(downloadCsvString).not.toHaveBeenCalled();
     errorLog.mockRestore();
   });
+});
+
+describe('single-request CSV exports beyond 10,000 rows', () => {
+  it.each(tabContainers.map((tab) => [tab.name, tab]))(
+    '%s requests its matching total once and exports every returned row', async (_name, tab) => {
+      const totalRecords = 32000;
+      const rows = Array.from({ length: totalRecords }, (_, index) => ({ [tab.dataKey]: 'exported-' + index }));
+      const currentFilters = Object.freeze({ ...filters(['A|B']), offset: 200, first: 100 });
+      client.query.mockResolvedValue({ data: { [tab.paginationAPIField]: rows } });
+      const DownloadProbe = () => {
+        const { extendedViewConfig } = useExtendedViewConfig(tab, currentFilters, totalRecords);
+        return <DownloadButton download={extendedViewConfig.download} queryVariables={currentFilters} server />;
+      };
+      const { container } = render(<DownloadProbe />);
+      await act(async () => { container.querySelector('button').click(); });
+      expect(client.query).toHaveBeenCalledTimes(1);
+      expect(client.query).toHaveBeenCalledWith({
+        query: tab.api,
+        variables: { ...currentFilters, ...tab.defaultFilters, offset: 0, first: totalRecords },
+      });
+      expect(downloadCsvString).toHaveBeenCalledTimes(1);
+      const [csv] = downloadCsvString.mock.calls[0];
+      const exported = csv2json(csv.replace(/\r\n$/, ''), {
+        delimiter: { eol: '\r\n' }, parseValue: (value) => value,
+      });
+      const idHeader = tab.columns.find(({ dataField }) => dataField === tab.dataKey).header;
+      expect(exported.map((row) => row[idHeader])).toEqual(rows.map((row) => row[tab.dataKey]));
+      expect(currentFilters.offset).toBe(200);
+    },
+  );
 });
